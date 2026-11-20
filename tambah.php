@@ -23,18 +23,18 @@
             </header>
 
             <section class="form">
-                <form action="tambah.php" method="post">
+                <form action="simpan.php" method="POST">
                     <label for="kode-buku">Kode Buku</label>
-                    <input type="text" id="kode-buku" placeholder="B2">
+                    <input type="text" id="kode-buku" name="kode-buku" placeholder="B2" required>
 
                     <label for="judul">Judul</label>
-                    <input type="text" id="judul" placeholder="Komik Naruto">
+                    <input type="text" id="judul" name="judul"  placeholder="Komik Naruto" required>
 
                     <label for="penulis">Penulis</label>
-                    <input type="text" id="penulis" placeholder="Nakama yb">
+                    <input type="text" id="penulis" name="penulis" placeholder="Nakama yb" required>
 
                     <label for="tahun-terbit">Tahun Terbit</label>
-                    <input type="number" id="tahun-terbit" placeholder="2025">
+                    <input type="number" id="tahun-terbit" name="tahun-terbit"  placeholder="2025" required>
 
                     <button type="submit">Simpan Buku</button>
                 </form>
