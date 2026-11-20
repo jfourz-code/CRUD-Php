@@ -57,7 +57,7 @@ $result = mysqli_query($conn, $sql);
                             <td><?=  htmlspecialchars($row["penulis"]) ?></td>
                             <td><?=  htmlspecialchars($row["tahun_terbit"]) ?></td>
                             <td>
-                                <a href="edit.php?<?= $row["id"]?>">
+                                <a href="edit.php?id=<?= $row["id"]?>">
                                     <i data-feather="edit" class="icon-edit"></i>
                                 </a>
                                 <form action="hapus.php" method="post" style="display: inline;" onsubmit="return confirm('Hapus Data?')">
