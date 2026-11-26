@@ -2,9 +2,15 @@
 include "connection.php";
 
 $id = htmlspecialchars($_GET["id"]);
-$sqlSelect = "SELECT * FROM tbl_buku WHERE id = $id";
-$resultSelect = mysqli_query($conn, $sqlSelect);
+$sqlSelect = "SELECT * FROM tbl_buku WHERE id = ?";
+$stmt = mysqli_prepare($conn, $sqlSelect);
+mysqli_stmt_bind_param($stmt, "i", $id);
+mysqli_stmt_execute($stmt);
+$resultSelect = mysqli_stmt_get_result($stmt);
 
+if (!$resultSelect) {
+    die("Data buku tidak ditemukan!");
+}
 ?>
 
 
@@ -23,7 +29,7 @@ $resultSelect = mysqli_query($conn, $sqlSelect);
             <section class="back">
                 <a href="index.php">
                     <i data-feather="arrow-left" class="icon-back"></i>
-                    Back to home
+                    Kembali
                 </a>
             </section>
 
@@ -42,30 +48,31 @@ $resultSelect = mysqli_query($conn, $sqlSelect);
                         <input type="hidden" name="id" value="<?= $row["id"] ?>">
 
                         <label for="kode-buku">Kode Buku</label>
-                        <input type="text" id="kode-buku" name="kode-buku" placeholder="B2" value="<?= $row['kode_buku'] ?>" required>
+                        <input type="text" id="kode-buku" name="kode-buku" placeholder="B001" value="<?= $row['kode_buku'] ?>" required>
 
                         <label for="judul">Judul</label>
-                        <input type="text" id="judul" name="judul"  placeholder="Komik Naruto" value="<?= $row['judul'] ?>" required>
+                        <input type="text" id="judul" name="judul"  placeholder="Laskar Pelangi" value="<?= $row['judul'] ?>" required>
 
                         <label for="penulis">Penulis</label>
-                        <input type="text" id="penulis" name="penulis" placeholder="Nakama yb" value="<?= $row['penulis'] ?>"  required>
+                        <input type="text" id="penulis" name="penulis" placeholder="Andrea Hirata" value="<?= $row['penulis'] ?>"  required>
 
                         <label for="tahun-terbit">Tahun Terbit</label>
-                        <input type="number" id="tahun-terbit" name="tahun-terbit"  placeholder="2025" value="<?= $row['tahun_terbit'] ?>"  required>
+                        <input type="number" id="tahun-terbit" name="tahun-terbit"  placeholder="2005" value="<?= $row['tahun_terbit'] ?>"  required>
 
-                        <button type="submit">Simpan Buku</button>
+                        <button type="submit">Simpan Perubahan Buku</button>
                     </form>
                     <?php
                     }
+                } else {
+                    ?>
+                        <h3>Data Mahasiswa Tidak Ditemukan!</h3>
+                    <?php
                 }
                 ?>
                 
             </section>
         </div>
     </div>
-
-    
-
     <script>
         feather.replace();
     </script>

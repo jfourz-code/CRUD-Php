@@ -45,7 +45,7 @@ $result = mysqli_query($conn, $sql);
                     <th>Aksi</th>
                 </tr>
 
-                <?php 
+                <?php
                 $no = 1;
                 if (mysqli_num_rows($result) > 0) {
                     while ($row = mysqli_fetch_assoc($result)) {                        
@@ -60,8 +60,8 @@ $result = mysqli_query($conn, $sql);
                                 <a href="edit.php?id=<?= $row["id"]?>">
                                     <i data-feather="edit" class="icon-edit"></i>
                                 </a>
-                                <form action="hapus.php" method="post" style="display: inline;" onsubmit="return confirm('Hapus Data?')">
-                                    <input type="hidden" name="id" id="<?= $row["id"] ?>">
+                                <form action="hapus.php" method="POST" style="display: inline;" onsubmit="return confirm('Hapus Data?')">
+                                    <input type="hidden" name="id" value="<?= $row["id"] ?>">
                                     <button type="submit">
                                         <i data-feather="trash-2" class="icon-delete"></i>
                                     </button>

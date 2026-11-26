@@ -7,7 +7,7 @@ $judul = $_POST["judul"];
 $penulis = $_POST["penulis"];
 $tahun_terbit = $_POST["tahun-terbit"];
 
-if ($kode_buku === "" || $judul === "" || $penulis === "" || $tahun_terbit === "" || $tahun_terbit < 1500) {
+if (!$id || $kode_buku === "" || $judul === "" || $penulis === "" || $tahun_terbit === "" || $tahun_terbit < 1500) {
     die("Semua kolom wajib diisi dengan benar!");
 }
 
